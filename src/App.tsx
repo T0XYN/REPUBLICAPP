@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Activity, Archive, CalendarDays, CheckCircle2, Clock3, LayoutDashboard, LogOut, Menu, Package, Plus, Search, ShieldCheck, Users, X, AlertCircle, KeyRound, ClipboardList, Settings } from 'lucide-react'
+import { Activity, Archive, CalendarDays, CheckCircle2, Clock3, LayoutDashboard, LogOut, Menu, Package, Plus, Search, ShieldCheck, Users, X, AlertCircle, ClipboardList, Settings } from 'lucide-react'
 import { supabase, isSupabaseConfigured } from './lib/supabase'
 
 type Role = 'admin' | 'point_terminal' | 'stock_manager' | 'pending'
@@ -25,7 +25,6 @@ function App() {
   const [employees,setEmployees] = useState<Employee[]>([])
   const [points,setPoints] = useState<PointRow[]>([])
   const [profiles,setProfiles] = useState<Profile[]>([])
-  const [loadingData,setLoadingData] = useState(false)
   const [employeeName,setEmployeeName] = useState('')
   const [employeeCode,setEmployeeCode] = useState('')
   const [savingEmployee,setSavingEmployee] = useState(false)
@@ -68,7 +67,6 @@ function App() {
 
   const loadAdminData = async () => {
     if (!supabase || profile?.role !== 'admin') return
-    setLoadingData(true)
     const [e,p,u] = await Promise.all([
       supabase.from('employees').select('id,full_name,active,created_at').order('full_name'),
       supabase.from('point_sessions').select('id,work_date,clock_in,clock_out,elapsed_minutes,net_minutes,employees(full_name)').order('clock_in',{ascending:false}).limit(100),
@@ -77,7 +75,6 @@ function App() {
     if (e.error) setError(e.error.message); else setEmployees((e.data ?? []) as Employee[])
     if (p.error) setError(p.error.message); else setPoints((p.data ?? []) as unknown as PointRow[])
     if (u.error) setError(u.error.message); else setProfiles((u.data ?? []) as Profile[])
-    setLoadingData(false)
   }
 
   useEffect(() => { if (profile?.role === 'admin') void loadAdminData() },[profile?.role])
