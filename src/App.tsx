@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Activity, Archive, ArrowDownToLine, ArrowUpFromLine, CalendarDays, ChevronDown, ClipboardList, Clock3, Gauge, LayoutDashboard, LogOut, Menu, Package, Plus, Search, Settings, ShieldCheck, Users, X } from 'lucide-react'
+import { Activity, Archive, CalendarDays, ClipboardList, Clock3, Gauge, LayoutDashboard, LogOut, Menu, Package, Plus, Search, Settings, ShieldCheck, Users, X } from 'lucide-react'
 import { isSupabaseConfigured, supabase } from './lib/supabase'
 
 type Section = 'Dashboard' | 'Ponto dos funcionários' | 'Funcionários' | 'Estoque' | 'Movimentações' | 'Relatórios' | 'Usuários' | 'Configurações'
