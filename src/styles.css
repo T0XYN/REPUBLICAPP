@@ -48,3 +48,8 @@ tbody tr:last-child td{border-bottom:0}
 .punch-success small{font-size:10px;color:#6b806f;margin-top:10px}
 .terminal-footer{display:block;color:#9aa59d;font-size:9px;margin-top:18px}
 @media(max-width:760px){.employee-form{grid-template-columns:1fr}.employee-form .primary{width:100%}.inline-code{align-items:stretch;flex-direction:column}.inline-code label{flex:auto}.terminal-card{padding:25px 20px}}
+
+/* Navegação do painel REPÚBLICA */
+.home-brand{border:0;background:transparent;color:inherit;width:100%;text-align:left;cursor:pointer}
+.home-brand:focus-visible{outline:2px solid #80b594;outline-offset:3px;border-radius:8px}
+.admin-settings{border-top:1px solid var(--line);margin-top:22px;padding-top:20px}
